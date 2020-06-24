@@ -187,13 +187,16 @@ identical(rownames(w369.tax.rel.bal.merge), w369.tree$tip.label)              # 
 ``````````
 
 #### Here we'll make a dataframe that will contain a number of plotting parameters (color, etc.)
-Convert the grouping column to character
+Convert the grouping column to character.
+
 ```
 w369.tax.rel.bal.merge$w3.group <- as.character(w369.tax.rel.bal.merge$w3.group)
 w369.tax.rel.bal.merge$w6.group <- as.character(w369.tax.rel.bal.merge$w6.group)
 w369.tax.rel.bal.merge$w9.group <- as.character(w369.tax.rel.bal.merge$w9.group)
 ```
-Make empty abundance columns for each group within each community
+
+Make empty abundance columns for each group within each community.
+
 ``````
 w369.tax.rel.bal.merge$w3.abu.den <- 0
 w369.tax.rel.bal.merge$w6.abu.den <- 0
@@ -202,7 +205,9 @@ w369.tax.rel.bal.merge$w3.abu.num <- 0
 w369.tax.rel.bal.merge$w6.abu.num <- 0
 w369.tax.rel.bal.merge$w9.abu.num <- 0
 ``````
-Assign abundances based on group
+
+Assign abundances based on group.
+
 ````````````
 w369.tax.rel.bal.merge$w3.abu.den[which(w369.tax.rel.bal.merge$w3.group == "DEN")] <- w369.tax.rel.bal.merge$w3.comm[which(w369.tax.rel.bal.merge$w3.group == "DEN")]
 w369.tax.rel.bal.merge$w3.abu.num[which(w369.tax.rel.bal.merge$w3.group == "NUM")] <- w369.tax.rel.bal.merge$w3.comm[which(w369.tax.rel.bal.merge$w3.group == "NUM")]
@@ -211,13 +216,17 @@ w369.tax.rel.bal.merge$w6.abu.num[which(w369.tax.rel.bal.merge$w6.group == "NUM"
 w369.tax.rel.bal.merge$w9.abu.den[which(w369.tax.rel.bal.merge$w9.group == "DEN")] <- w369.tax.rel.bal.merge$w9.comm[which(w369.tax.rel.bal.merge$w9.group == "DEN")]
 w369.tax.rel.bal.merge$w9.abu.num[which(w369.tax.rel.bal.merge$w9.group == "NUM")] <- w369.tax.rel.bal.merge$w9.comm[which(w369.tax.rel.bal.merge$w9.group == "NUM")]
 ````````````
-Create empty color columns to use for plotting relative abundances
+
+Create empty color columns to use for plotting relative abundances.
+
 ```
 w369.tax.rel.bal.merge$w3.col <- as.character(NA)
 w369.tax.rel.bal.merge$w6.col <- as.character(NA)
 w369.tax.rel.bal.merge$w9.col <- as.character(NA)
 ```
-Assign colors abundances > 0
+
+Assign colors abundances > 0.
+
 ``````
 w369.tax.rel.bal.merge$w3.col[w369.tax.rel.bal.merge$w3.group == "DEN"] <- "#b94663"
 w369.tax.rel.bal.merge$w3.col[w369.tax.rel.bal.merge$w3.group == "NUM"] <- "#5794d7"
@@ -226,27 +235,31 @@ w369.tax.rel.bal.merge$w6.col[w369.tax.rel.bal.merge$w6.group == "NUM"] <- "#579
 w369.tax.rel.bal.merge$w9.col[w369.tax.rel.bal.merge$w9.group == "DEN"] <- "#b94663"
 w369.tax.rel.bal.merge$w9.col[w369.tax.rel.bal.merge$w9.group == "NUM"] <- "#5794d7"
 ``````
-Colors for abundances == 0
+
+Colors for abundances == 0.
+
 ```
 w369.tax.rel.bal.merge$w3.col[is.na(w369.tax.rel.bal.merge$w3.col)] <- "white"
 w369.tax.rel.bal.merge$w6.col[is.na(w369.tax.rel.bal.merge$w6.col)] <- "white"
 w369.tax.rel.bal.merge$w9.col[is.na(w369.tax.rel.bal.merge$w9.col)] <- "white"
 ```
-Extract for plotting
+
+Extract for plotting.
+
 ```
 w3.dot.col <- w369.tax.rel.bal.merge$w3.col
 w6.dot.col <- w369.tax.rel.bal.merge$w6.col
 w9.dot.col <- w369.tax.rel.bal.merge$w9.col
 ```
 
-Add unique genus column (numbers appended)
+Add unique genus column (numbers appended).
 
 ``
 w369.tax.rel.bal.merge$genus2 <- make.unique(w369.tax.rel.bal.merge$genus)    # Unique
 identical(rownames(w369.tax.rel.bal.merge), w369.tree$tip.label)              # TRUE
 ``
 
-Make a single abundance column for ease of plotting
+Make a single abundance column for ease of plotting.
 
 ```
 w369.tax.rel.bal.merge$w3.abundance <- c(w369.tax.rel.bal.merge$w3.abu.num + w369.tax.rel.bal.merge$w3.abu.den)
@@ -254,12 +267,12 @@ w369.tax.rel.bal.merge$w6.abundance <- c(w369.tax.rel.bal.merge$w6.abu.num + w36
 w369.tax.rel.bal.merge$w9.abundance <- c(w369.tax.rel.bal.merge$w9.abu.num + w369.tax.rel.bal.merge$w9.abu.den)
 ```
 
-Make a column to size the points to best encompass the range of abundances
+Make a column to size the points to best encompass the range of abundances.
 
-``
+```
 pt.cex <- abs(c(abs(w369.tax.rel.bal.merge$w3.abundance),abs(w369.tax.rel.bal.merge$w6.abundance),abs(w369.tax.rel.bal.merge$w9.abundance)))
 pt.cex[pt.cex>0] <- rescale(pt.cex[pt.cex>0], to = c(1, 8))                   # pt.cex size range from 1 to 8
-``
+```
 
 Extract for plotting
 
@@ -305,9 +318,39 @@ w369.tax.rel.bal.merge$phy.col[w369.tax.rel.bal.merge$phylum == "Actinobacteria"
 w369.tax.rel.bal.merge$phy.col[w369.tax.rel.bal.merge$phylum == "Chloroflexi"] <- "#3f62fb"
 ``````
 
-#### And now we can use all that work above to make a pretty tree
+Rename some of the long genera to make better use of the space.
 
-```````````````````
+```
+w369.tax.rel.bal.merge$genus[w369.tax.rel.bal.merge$genus == "Allorhizobium-Neorhizobium-Pararhizobium-Rhizobium"] <- "Allorhizobium-N-P-R"
+w369.tax.rel.bal.merge$genus[w369.tax.rel.bal.merge$genus == "Burkholderia-Caballeronia-Paraburkholderia"] <- "Burkholderia-C-P"
+w369.tax.rel.bal.merge$genus[w369.tax.rel.bal.merge$genus == "uncultured forest soil bacterium"] <- "uncultured"
+```
+
+#### And now we can use all that work above to make a pretty tree.
+
+Here's a breakdown of what each parameter in the dotplot.phylo4d does:
+* `edge.color` sets the color of the branches in the tree. I first labelled the branches sequentially (see last line of code below) and then used that information to assign colors based on phylum (see above). The colors were chosen using [I Want Hue](https://medialab.github.io/iwanthue/).
+* `data.xlim` assigns an x-limit (0,1000) that goes well-beyond the range of the data (~0 to 8). This makes the dots appear aligned with the concentric circles in the plots. Otherwise, the relative abundance will be used as the x-coordinate and the dots are staggered and not visually appealing.
+* `edge.color` is used to color the tree branches. Here I've colored them according to phylum.
+* `dot.cex` is the point size. Here I used a scaled relative abundance for size.
+* `dot.col` is the point color (made above).
+* `grid.horizontal` displays the dashed grid if set to `TRUE`.
+* `grid.col` sets the color of the above grid.
+* `show.data.axis` will show the data axis if set to `TRUE`.
+* `show.tip` will show the tip labels (genera here) if set to `TRUE`.
+* `show.trait` will show the trait names if set to `TRUE`. If `TRUE`, will populate the labels using the specified strings in `trait.labels` below.
+* `tip.col` specifies the color of the text used to label the branch tips (genera).
+* `tip.cex` can be used to change the font size used in the branch tip labels.
+* `tip.labels` uses the specified string to label the branch tips.
+* `trait.cex` will adjust the size of the axis labels for the traits.
+* `tree.type` sets the style of tree. There are a few different options. Read the help file for more on those.
+* `tree.ladderize` to right-ladderize the tree.
+* `tree.open.angle` is used to specify how wide the opening of the tree is where the trait labels are. Here I've set it to 15°.
+* `tree.ratio` is a numeric value in [0, 1] giving the proportion of width of the figure for the tree.
+* `trait.bg.col` can be used to specify the background color for the trait plotting area. I've plotted three traits here and so could choose three colors in theory. `trait.bg.col = rep("white",3)` could be changed to `trait.bg.col = "white"`, but the 3 is there as a reminder of the number of color options you could choose.
+
+``````````````````````
+# Export at 8 x 8
 dotplot.phylo4d(p4d, 
                 edge.color = edge.col,
                 data.xlim = c(0,1000),
@@ -319,18 +362,55 @@ dotplot.phylo4d(p4d,
                 show.tip = TRUE, 
                 show.trait = TRUE,
                 tip.col = w369.tax.rel.bal.merge$phy.col, 
-                tip.cex = 1,
-                trait.labels = c("L","F","S"),
+                tip.cex = 0.75,
                 tip.labels = w369.tax.rel.bal.merge$genus,
+                trait.cex = 0.75,
+                trait.labels = c("L","F","S"),
                 tree.type = "fan", 
-                tree.ladderize = TRUE, 
+                tree.ladderize = TRUE,
                 tree.open.angle = 15, 
-                tree.ratio = 0.3,
-                trait.bg.col = rep("white",3))
-```````````````````
+                tree.ratio = 0.15,
+                trait.bg.col = "white")
+``````````````````````
+
+Add polygon to highlight shared taxa between the F and S communities.
+
+```
+polygon(x = c(0.25,0.35,0.53,0.43), 
+        y = c(1.28,1.26,1.989,2.01),
+        col = alpha("gray50",0.3), border = NA)
+```
+
+Add polygon to highlight shared taxa between the L and S communities.
+
+```
+polygon(x = c(0.025,-0.075,-0.115,-0.015), 
+        y = c(-0.76,-0.76,-2.05,-2.05),
+        col = alpha("gray50",0.3), border = NA)
+```
+
+Add relative abundance legend.
+
+````
+text(-3.45,2.75,"Relative abundance", font = 2, cex = 0.9)
+legend("topleft", legend = "10%", bty = "n", cex = 0.75, col = "gray50", pch = 16, pt.cex = 8, inset = c(0.04,0.08), x.intersp = 3)
+legend("topleft", legend = "5%",  bty = "n", cex = 0.75, col = "gray50", pch = 16, pt.cex = 4, inset = c(0.04,0.165), x.intersp = 3)
+legend("topleft", legend = "1%",  bty = "n", cex = 0.75, col = "gray50", pch = 16, pt.cex = 0.8, inset = c(0.04,0.220), x.intersp = 3)
+````
+
+Add numerator/denominator legend.
+
+```
+text(-3.82,1.2,"Balance", font = 2, cex = 0.9)
+legend("topleft", legend = c("Numerator","Denominator"), bty = "n", cex = 0.75, col = c("#5794d7","#b94663"), pch = 16, pt.cex = 1.75, inset = c(0.021,0.3))
+```
+
+Add edge legend.
+
+``
+legend("bottomright", legend = c("Proteobacteria","Actinobacteria","Chloroflexi","Acidobacteria","Bacteroidetes"), 
+       bty = "n", cex = 0.75, col = c("#ca7b0a","#a53ec7","#f806a0","#26b223","#3f62fb"), pch = 15, pt.cex = 1.75, inset = c(0.015,0))
+``
 
 I used the following to identify which edges belonged to which phylum. Then used that information to add the colors (see 'edge.col' above).
-
-`
 edgelabels(seq(1,Nedge(w369.tree)), frame = "n", bg = NA, font = 3)
-`
