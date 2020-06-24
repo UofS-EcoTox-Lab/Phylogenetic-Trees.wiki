@@ -416,3 +416,4 @@ I used the following to identify which edges belonged to which phylum. Then used
 
 `edgelabels(seq(1,Nedge(w369.tree)), frame = "n", bg = NA, font = 3)`
 
+![Rplot](https://user-images.githubusercontent.com/44586553/85623910-576d1300-b626-11ea-97c9-b9ccbde05046.jpg)
