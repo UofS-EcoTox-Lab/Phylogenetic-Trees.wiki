@@ -413,4 +413,6 @@ legend("bottomright", legend = c("Proteobacteria","Actinobacteria","Chloroflexi"
 ``
 
 I used the following to identify which edges belonged to which phylum. Then used that information to add the colors (see 'edge.col' above).
-edgelabels(seq(1,Nedge(w369.tree)), frame = "n", bg = NA, font = 3)
+
+`edgelabels(seq(1,Nedge(w369.tree)), frame = "n", bg = NA, font = 3)`
+
